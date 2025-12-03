@@ -1,0 +1,7 @@
+{
+  "name": "Future Mathematician AI Navigator",
+  "description": "An AI-powered adaptive learning platform for primary students to master advanced math concepts.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
