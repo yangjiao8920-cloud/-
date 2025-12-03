@@ -29,6 +29,7 @@ export interface Question {
   type: 'calculation' | 'word' | 'choice';
   options?: string[]; // For multiple choice
   visualInfo?: VisualInfo; // For rendering images/graphics
+  difficulty?: 'basic' | 'advanced' | 'deep'; // Added difficulty field
 }
 
 export interface Worksheet {
@@ -49,6 +50,7 @@ export interface Mistake {
   correctAnswer: string;
   reason: string; // e.g., "Calculation Error", "Concept Misunderstanding"
   topic: string;
+  sourceImageUrl?: string; // Link to the original upload
 }
 
 export interface GradingResult {
@@ -58,13 +60,37 @@ export interface GradingResult {
   suggestion: 'accelerate' | 'sustain' | 'remedial';
 }
 
+export interface GradedSubmission {
+  id: string;
+  date: string;
+  imageUrl: string; // Base64 or URL
+  result: GradingResult;
+  topic: string;
+}
+
+// --- New Config Types ---
+export type LLMProvider = 'gemini' | 'openai' | 'deepseek' | 'custom';
+
+export interface LLMConfig {
+  provider: LLMProvider;
+  apiKey: string;
+  baseUrl?: string; // For OpenAI compatible endpoints
+  modelName: string;
+}
+
 export interface AppContextType {
   profile: UserProfile;
   path: LearningNode[];
   mistakes: Mistake[];
   worksheets: Worksheet[];
+  gradedSubmissions: GradedSubmission[];
+  llmConfig: LLMConfig;
   addWorksheet: (ws: Worksheet) => void;
+  deleteWorksheet: (id: string) => void;
   addMistakes: (newMistakes: Mistake[]) => void;
+  addGradedSubmission: (submission: GradedSubmission) => void;
   updateAccuracy: (acc: number) => void;
   updateProfile: (name: string, grade: number) => void;
+  updatePath: (newPath: LearningNode[]) => void;
+  updateLLMConfig: (config: LLMConfig) => void;
 }

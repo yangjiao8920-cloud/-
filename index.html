@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
@@ -7,18 +8,69 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       @media print {
-        .no-print {
+        @page {
+          size: A4;
+          margin: 20mm;
+        }
+        
+        /* Hide everything by default */
+        body * {
+          visibility: hidden;
+        }
+        
+        /* Elements to hide completely including layout */
+        .no-print, aside, nav, button, .sidebar, header {
           display: none !important;
         }
-        .print-only {
-          display: block !important;
+
+        /* Show the specific printable area */
+        #printable-area, #printable-area * {
+          visibility: visible;
         }
+
+        #printable-area {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          background: white !important;
+          box-shadow: none !important;
+          border: none !important;
+        }
+        
+        /* Reset body styles for print */
         body {
           background: white;
+          overflow: visible !important;
+          height: auto !important;
+        }
+        
+        /* Ensure layout constraints are removed for main container */
+        main {
+          margin-left: 0 !important;
+          padding: 0 !important;
+          overflow: visible !important;
+          height: auto !important;
+        }
+        
+        /* Ensure charts/images print well */
+        svg, img {
+          break-inside: avoid;
         }
       }
-      .print-only {
-        display: none;
+      
+      /* Custom Scrollbar for Web */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 20px;
       }
     </style>
   <script type="importmap">
@@ -35,7 +87,7 @@
 }
 </script>
 </head>
-  <body class="bg-slate-50 text-slate-900 antialiased">
+  <body class="bg-slate-50 text-slate-900 antialiased overflow-hidden">
     <div id="root"></div>
   </body>
 </html>

@@ -1,20 +1,98 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# 未来数学家 - AI 领航员 (Future Mathematician)
 
-This contains everything you need to run your app locally.
+**未来数学家** 是一个专为中国小学生设计的 AI 智能数学教育平台。它不仅关注课本知识，更致力于通过螺旋式上升的学习路径，提前渗透初高中的核心数学思想（如代数、几何证明、集合论等），帮助孩子建立系统的数学思维。
 
-View your app in AI Studio: https://ai.studio/apps/drive/15liglxOTS-PBw5YjKva8vsq4kaTkkcmW
+本项目采用 **混合架构**：既可以作为纯前端应用运行（数据保存在浏览器 LocalStorage），也可以配合轻量级 Node.js 后端运行（实现数据持久化到本地文件）。
 
-## Run Locally
+---
 
-**Prerequisites:**  Node.js
+## 🌟 核心功能
 
+### 1. 螺旋式全景学习路径
+- **六年一贯制**：系统内置从小学一年级到六年级的完整知识图谱。
+- **超前渗透**：将群论、拓扑、微积分初步等高阶概念映射到低龄段的具象认知中。
+- **动态规划**：基于真实日期实时生成年、季、月、周、日的多维度学习计划。
+- **配套资源**：每日日程包含模拟的视频课程与互动课件下载。
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 2. 每日培优 (AI 智能出题)
+- **3+4+3 科学模型**：每日生成 10 道题，包含 3 道基础巩固、4 道进阶应用、3 道深度奥数思考。
+- **可视化图形引擎**：内置 SVG 渲染引擎，自动生成几何体、数轴、时钟、天平、网格等数学图形。
+- **打印支持**：支持一键生成 A4 纸标准的练习卷，完美适配打印机布局。
+
+### 3. AI 作业批改与错题本
+- **双模输入**：支持**调用摄像头拍照**或上传本地图片。
+- **智能诊断**：AI 自动识别手写答案，分析错误原因，并提供打分与点评。
+- **举一反三**：针对错题，AI 可一键生成 3 道相似的变式题进行强化训练。
+
+### 4. 开放式 AI 配置
+- **多模型支持**：前端直连，支持配置 **Google Gemini**、**OpenAI (GPT-4)**、**DeepSeek** 等多种接口。
+- **个性化课程重构**：家长可输入孩子的兴趣描述，AI 将基于此重新生成专属的六年学习路径。
+
+### 5. 数据安全与持久化
+- **混合存储策略**：优先使用 LocalStorage 保证极速体验，后台自动同步至服务端（如已启动）。
+- **真实数据模拟**：所有生成的练习、批改记录均会被保存，刷新页面不丢失。
+
+---
+
+## 🛠️ 技术栈
+
+- **前端**: React 19 + TypeScript + Vite (模拟环境)
+- **UI 框架**: Tailwind CSS + Lucide Icons
+- **可视化**: Recharts + 自研 SVG 数学图形组件
+- **后端 (可选)**: Node.js + Express
+- **数据库**: 本地 JSON 文件存储 (db.json)
+- **AI SDK**: Google GenAI SDK (并支持标准 Fetch 调用 OpenAI 格式接口)
+
+---
+
+## 🚀 快速开始
+
+### 方式一：完整模式 (推荐)
+启动后端服务，确保数据持久化保存到本地文件。
+
+1. **安装后端依赖**:
+   ```bash
+   npm install express cors
+   ```
+
+2. **启动后端服务器**:
+   ```bash
+   node server.js
+   ```
+   *服务运行在 http://localhost:3001*
+
+3. **启动前端**:
+   确保前端应用正在运行（通常在 http://localhost:5173 或类似端口）。前端会自动连接后端。
+
+### 方式二：纯前端模式
+如果您不想安装 Node.js 环境，应用会自动降级使用浏览器 **LocalStorage**。
+*注意：在纯前端模式下，清理浏览器缓存会导致数据丢失。*
+
+---
+
+## ⚙️ 配置指南
+
+1. **配置 API Key**:
+   - 首次启动后，点击侧边栏底部的 **“系统配置”**。
+   - 选择模型供应商（推荐 **Gemini** 或 **DeepSeek**）。
+   - 输入您的 API Key。
+   - 点击保存。
+
+2. **开始学习**:
+   - 进入 **“学情看板”** 查看当前进度。
+   - 点击 **“每日培优”** 生成今日练习，可点击打印按钮输出纸质试卷。
+   - 完成后拍照上传至 **“作业批改”**，AI 将自动分析。
+
+---
+
+## 📝 开发者说明
+
+- `server.js`: 轻量级后端，负责读写 `db.json`。
+- `services/storageService.ts`: 实现了混合存储策略（优先 LocalStorage，失败静默处理）。
+- `services/geminiService.ts`: 封装了通用的 AI 调用逻辑，支持多供应商切换及 JSON 清洗。
+- `types.ts`: 全局类型定义。
+
+---
+
+*Made with ❤️ for the Future Mathematicians.*
